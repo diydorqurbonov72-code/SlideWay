@@ -69,15 +69,34 @@ jobs:
 
       - name: Configure and build
         run: |
+          set -o pipefail
           cd "$TBUILD/$REPO_NAME/AroxGram/Telegram"
-          cmd //c "configure.bat -D TDESKTOP_API_ID=${{ secrets.DESKTOP_API_ID || '2040' }} -D TDESKTOP_API_HASH=${{ secrets.DESKTOP_API_HASH || 'b18441a1ff607e10a989891a5462e627' }} -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON"
-          cmake --build ../out --config Release --parallel
+          cmd //c "configure.bat -D TDESKTOP_API_ID=${{ secrets.DESKTOP_API_ID || '2040' }} -D TDESKTOP_API_HASH=${{ secrets.DESKTOP_API_HASH || 'b18441a1ff607e10a989891a5462e627' }} -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON" 2>&1 | tee "$RUNNER_TEMP/configure.log"
+          cmake --build ../out --config Release --parallel 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Pack
         shell: pwsh
         run: |
           $out = "$env:TBUILD/$env:REPO_NAME/AroxGram/out/Release"
           Compress-Archive -Path "$out/*" -DestinationPath "AroxGram-Windows-x64.zip" -Force
+
+      - name: Collect failure logs
+        if: failure()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force logs | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/*.log" logs -ErrorAction SilentlyContinue
+          Get-Content "$env:RUNNER_TEMP/prepare.log" -Tail 400 -ErrorAction SilentlyContinue | Set-Content logs/prepare-tail.log
+
+      - name: Publish failure logs
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-logs
+          name: AroxGram build logs
+          body: Last failed build logs.
+          files: logs/*.log
+          fail_on_unmatched_files: false
 
       - uses: actions/upload-artifact@v4
         with:
