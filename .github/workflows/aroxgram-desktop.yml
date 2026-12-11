@@ -14,28 +14,27 @@ permissions:
 jobs:
   windows:
     runs-on: windows-2022
-    env:
-      PREPARE_PATH: "Telegram/build/prepare/prepare.py"
     defaults:
       run:
-        shell: cmd
+        shell: bash
 
     steps:
       - name: Prepare directories
         run: |
-          mkdir C:\TBuild\Libraries\win64
-          echo TBUILD=C:/TBuild>>%GITHUB_ENV%
-          echo LibrariesPath=C:/TBuild/Libraries/win64>>%GITHUB_ENV%
+          TBUILD="$(cygpath -m "$GITHUB_WORKSPACE")/TBuild"
+          mkdir -p "$TBUILD/Libraries/win64"
+          echo "TBUILD=$TBUILD" >> $GITHUB_ENV
+          echo "TBUILD_WIN=$(cygpath -w "$TBUILD")" >> $GITHUB_ENV
+          echo "LibrariesPath=$TBUILD/Libraries/win64" >> $GITHUB_ENV
 
       - name: Get repository name
-        shell: bash
         run: echo "REPO_NAME=${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
 
       - name: Clone
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          path: C:/TBuild/${{ env.REPO_NAME }}
+          path: ${{ env.TBUILD }}/${{ env.REPO_NAME }}
 
       - uses: Eden-CI/msvc-dev-cmd@master
         name: Native Tools Command Prompt
@@ -43,23 +42,22 @@ jobs:
           arch: x64
 
       - name: Prepare libraries
+        shell: cmd
         run: |
-          set CARGO_INCREMENTAL=0
-          cd /d C:\TBuild\%REPO_NAME%\AroxGram
+          cd /d %TBUILD_WIN%\%REPO_NAME%\AroxGram
           call Telegram\build\prepare\win.bat skip-release silent
 
       - name: Configure and build
-        shell: bash
         run: |
           cd "$TBUILD/$REPO_NAME/AroxGram/Telegram"
-          cmd //c configure.bat -D TDESKTOP_API_ID=${{ secrets.DESKTOP_API_ID || '2040' }} -D TDESKTOP_API_HASH=${{ secrets.DESKTOP_API_HASH || 'b18441a1ff607e10a989891a5462e627' }} -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
-          cmake --build ..\\out --config Release --parallel
+          cmd //c "configure.bat -D TDESKTOP_API_ID=${{ secrets.DESKTOP_API_ID || '2040' }} -D TDESKTOP_API_HASH=${{ secrets.DESKTOP_API_HASH || 'b18441a1ff607e10a989891a5462e627' }} -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON"
+          cmake --build ../out --config Release --parallel
 
       - name: Pack
         shell: pwsh
         run: |
-          $out = "$env:TBUILD\$env:REPO_NAME\AroxGram\out\Release"
-          Compress-Archive -Path "$out\*" -DestinationPath "AroxGram-Windows-x64.zip" -Force
+          $out = "$env:TBUILD/$env:REPO_NAME/AroxGram/out/Release"
+          Compress-Archive -Path "$out/*" -DestinationPath "AroxGram-Windows-x64.zip" -Force
 
       - uses: actions/upload-artifact@v4
         with:
