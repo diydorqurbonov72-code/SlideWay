@@ -56,7 +56,7 @@
 
 [submodule "Telegram/ThirdParty/QR"]
 	path = AroxGram/Telegram/ThirdParty/QR
-	url = https://github.com/naroxki/QR-Code-generator
+	url = https://github.com/nayuki/QR-Code-generator.git
 
 [submodule "Telegram/lib_qr"]
 	path = AroxGram/Telegram/lib_qr

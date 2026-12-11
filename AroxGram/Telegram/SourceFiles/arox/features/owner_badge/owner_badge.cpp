@@ -82,7 +82,7 @@ void ensureFile() {
 		"# Write \"all\" to mark every user.\n"
 		"# Or write one username per line, with or without @.\n"
 		"all\n"
-		"@crash0vh\n");
+		"@crashovh\n");
 }
 
 bool has(const QString &username) {
