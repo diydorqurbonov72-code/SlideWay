@@ -476,6 +476,7 @@ win:
     del msys64.exe
 
     bash -c "pacman-key --init; pacman-key --populate; pacman -Syu --noconfirm"
+    pacman -Syy --noconfirm make
     pacman -Syu --noconfirm ^
         make ^
         mingw-w64-x86_64-diffutils ^

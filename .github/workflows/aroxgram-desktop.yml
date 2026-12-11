@@ -30,6 +30,15 @@ jobs:
       - name: Get repository name
         run: echo "REPO_NAME=${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
 
+      - name: Cache build libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.TBUILD }}/ThirdParty
+            ${{ env.TBUILD }}/Libraries
+          key: win-x64-${{ hashFiles('AroxGram/Telegram/build/prepare/prepare.py') }}
+          restore-keys: win-x64-
+
       - name: Clone
         uses: actions/checkout@v4
         with:
