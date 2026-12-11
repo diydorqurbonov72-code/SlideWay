@@ -22,10 +22,11 @@ jobs:
       - name: Prepare directories
         run: |
           TBUILD="$(cygpath -m "$GITHUB_WORKSPACE")/TBuild"
-          mkdir -p "$TBUILD/Libraries/win64"
+          REPO="${GITHUB_REPOSITORY##*/}"
+          mkdir -p "$TBUILD/$REPO/Libraries/win64"
           echo "TBUILD=$TBUILD" >> $GITHUB_ENV
           echo "TBUILD_WIN=$(cygpath -w "$TBUILD")" >> $GITHUB_ENV
-          echo "LibrariesPath=$TBUILD/Libraries/win64" >> $GITHUB_ENV
+          echo "LibrariesPath=$TBUILD/$REPO/Libraries/win64" >> $GITHUB_ENV
 
       - name: Get repository name
         run: echo "REPO_NAME=${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
@@ -34,9 +35,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ${{ env.TBUILD }}/ThirdParty
-            ${{ env.TBUILD }}/Libraries
-          key: win-x64-${{ hashFiles('AroxGram/Telegram/build/prepare/prepare.py') }}
+            ${{ env.TBUILD }}/${{ env.REPO_NAME }}/ThirdParty
+            ${{ env.TBUILD }}/${{ env.REPO_NAME }}/Libraries
+          key: win-x64-${{ hashFiles('AroxGram/Telegram/build/prepare/prepare.py', 'AroxGram/Telegram/build/qt_version.py') }}
           restore-keys: win-x64-
 
       - name: Clone
