@@ -42,10 +42,20 @@ jobs:
           arch: x64
 
       - name: Prepare libraries
+        id: prep
+        continue-on-error: true
         shell: cmd
         run: |
           cd /d %TBUILD_WIN%\%REPO_NAME%\AroxGram
-          call Telegram\build\prepare\win.bat skip-release silent
+          call Telegram\build\prepare\win.bat skip-release silent > "%RUNNER_TEMP%\prepare.log" 2>&1
+          exit /b %errorlevel%
+
+      - name: Report prepare failure
+        if: steps.prep.outcome == 'failure'
+        run: |
+          MSG=$(tr '\r' '\n' < "$RUNNER_TEMP/prepare.log" | grep -av '^\[' | tail -20 | tr '\n' '|')
+          echo "::error title=Prepare failed::$MSG"
+          exit 1
 
       - name: Configure and build
         run: |
