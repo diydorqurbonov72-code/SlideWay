@@ -23,10 +23,9 @@ jobs:
     steps:
       - name: Prepare directories
         run: |
-          mkdir "%userprofile%\TBuild\Libraries"
-          mklink /d "%GITHUB_WORKSPACE%\TBuild" "%userprofile%\TBuild"
-          echo TBUILD=%GITHUB_WORKSPACE%\TBuild>>%GITHUB_ENV%
-          echo LibrariesPath=%GITHUB_WORKSPACE%\TBuild\Libraries\win64>>%GITHUB_ENV%
+          mkdir C:\TBuild\Libraries\win64
+          echo TBUILD=C:/TBuild>>%GITHUB_ENV%
+          echo LibrariesPath=C:/TBuild/Libraries/win64>>%GITHUB_ENV%
 
       - name: Get repository name
         shell: bash
@@ -36,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          path: ${{ env.TBUILD }}/${{ env.REPO_NAME }}
+          path: C:/TBuild/${{ env.REPO_NAME }}
 
       - uses: Eden-CI/msvc-dev-cmd@master
         name: Native Tools Command Prompt
@@ -46,7 +45,7 @@ jobs:
       - name: Prepare libraries
         run: |
           set CARGO_INCREMENTAL=0
-          cd /d %TBUILD%\%REPO_NAME%\AroxGram
+          cd /d C:\TBuild\%REPO_NAME%\AroxGram
           call Telegram\build\prepare\win.bat skip-release silent
 
       - name: Configure and build
