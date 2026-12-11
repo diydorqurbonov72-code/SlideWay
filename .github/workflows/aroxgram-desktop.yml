@@ -61,6 +61,15 @@ jobs:
           call Telegram\build\prepare\win.bat skip-release silent > "%RUNNER_TEMP%\prepare.log" 2>&1
           exit /b %errorlevel%
 
+      - name: Save prepared libraries
+        if: steps.prep.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ env.TBUILD }}/${{ env.REPO_NAME }}/ThirdParty
+            ${{ env.TBUILD }}/${{ env.REPO_NAME }}/Libraries
+          key: win-x64-${{ hashFiles('AroxGram/Telegram/build/prepare/prepare.py', 'AroxGram/Telegram/build/qt_version.py') }}
+
       - name: Report prepare failure
         if: steps.prep.outcome == 'failure'
         run: |
@@ -73,7 +82,7 @@ jobs:
         run: |
           set -o pipefail
           cd "$TBUILD/$REPO_NAME/AroxGram/Telegram"
-          cmd //c "configure.bat -D TDESKTOP_API_ID=${{ secrets.DESKTOP_API_ID || '2040' }} -D TDESKTOP_API_HASH=${{ secrets.DESKTOP_API_HASH || 'b18441a1ff607e10a989891a5462e627' }} -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON" 2>&1 | tee "$RUNNER_TEMP/configure.log"
+          cmd //c "configure.bat x64 -D TDESKTOP_API_ID=${{ secrets.DESKTOP_API_ID || '2040' }} -D TDESKTOP_API_HASH=${{ secrets.DESKTOP_API_HASH || 'b18441a1ff607e10a989891a5462e627' }} -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON" 2>&1 | tee "$RUNNER_TEMP/configure.log"
           cmake --build ../out --config Release --parallel 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Pack
