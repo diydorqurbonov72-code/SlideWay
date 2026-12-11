@@ -49,6 +49,7 @@ jobs:
         name: Native Tools Command Prompt
         with:
           arch: x64
+          toolset: '14.44'
 
       - name: Prepare libraries
         id: prep
