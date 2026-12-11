@@ -1,0 +1,77 @@
+name: Build AroxGram Desktop (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'AroxGram/**'
+      - '.github/workflows/aroxgram-desktop.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    env:
+      PREPARE_PATH: "Telegram/build/prepare/prepare.py"
+    defaults:
+      run:
+        shell: cmd
+
+    steps:
+      - name: Prepare directories
+        run: |
+          mkdir "%userprofile%\TBuild\Libraries"
+          mklink /d "%GITHUB_WORKSPACE%\TBuild" "%userprofile%\TBuild"
+          echo TBUILD=%GITHUB_WORKSPACE%\TBuild>>%GITHUB_ENV%
+          echo LibrariesPath=%GITHUB_WORKSPACE%\TBuild\Libraries\win64>>%GITHUB_ENV%
+
+      - name: Get repository name
+        shell: bash
+        run: echo "REPO_NAME=${GITHUB_REPOSITORY##*/}" >> $GITHUB_ENV
+
+      - name: Clone
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          path: ${{ env.TBUILD }}/${{ env.REPO_NAME }}
+
+      - uses: Eden-CI/msvc-dev-cmd@master
+        name: Native Tools Command Prompt
+        with:
+          arch: x64
+
+      - name: Prepare libraries
+        run: |
+          set CARGO_INCREMENTAL=0
+          cd /d %TBUILD%\%REPO_NAME%\AroxGram
+          call Telegram\build\prepare\win.bat skip-release silent
+
+      - name: Configure and build
+        shell: bash
+        run: |
+          cd "$TBUILD/$REPO_NAME/AroxGram/Telegram"
+          cmd //c configure.bat -D TDESKTOP_API_ID=${{ secrets.DESKTOP_API_ID || '2040' }} -D TDESKTOP_API_HASH=${{ secrets.DESKTOP_API_HASH || 'b18441a1ff607e10a989891a5462e627' }} -D DESKTOP_APP_DISABLE_AUTOUPDATE=ON -D DESKTOP_APP_DISABLE_CRASH_REPORTS=ON
+          cmake --build ..\\out --config Release --parallel
+
+      - name: Pack
+        shell: pwsh
+        run: |
+          $out = "$env:TBUILD\$env:REPO_NAME\AroxGram\out\Release"
+          Compress-Archive -Path "$out\*" -DestinationPath "AroxGram-Windows-x64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AroxGram-Windows
+          path: AroxGram-Windows-x64.zip
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: aroxgram-desktop-latest
+          name: AroxGram desktop latest
+          body: Automatic Windows build of AroxGram.
+          files: AroxGram-Windows-x64.zip
+          fail_on_unmatched_files: false
