@@ -20,7 +20,14 @@ echo "== accept licenses"
 yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null 2>&1 || true
 
 echo "== install packages"
-"$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-33" "build-tools;33.0.2" "ndk;21.4.7075529" "cmake;3.10.2"
+for PKG in "platform-tools" "platforms;android-33" "build-tools;33.0.2" "ndk;21.4.7075529" "cmake;3.10.2"; do
+  echo "== package $PKG"
+  if ! "$SDKMANAGER" --sdk_root="$SDK_ROOT" "$PKG" > /tmp/sdk-package.log 2>&1; then
+    echo "FAILED_PACKAGE: $PKG"
+    tr '\r' '\n' < /tmp/sdk-package.log | grep -av '^\[' | tail -40
+    exit 1
+  fi
+done
 
 echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
 echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"

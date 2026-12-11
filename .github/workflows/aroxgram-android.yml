@@ -43,7 +43,8 @@ jobs:
       - name: Report SDK failure
         if: steps.sdk.outcome == 'failure'
         run: |
-          echo "::error title=SDK install failed::$(tail -c 2000 /tmp/sdk-install.log | tr '\n' ' ' | tr -d '\r')"
+          MSG=$(tr '\r' '\n' < /tmp/sdk-install.log | grep -av '^\[' | tail -25 | tr '\n' ' ')
+          echo "::error title=SDK install failed::$MSG"
           exit 1
 
       - name: Install build tools
