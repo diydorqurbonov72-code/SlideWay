@@ -1,0 +1,82 @@
+/*
+ * This is the source code of AroxGram for Desktop.
+ *
+ * We do not and cannot prevent the use of our code,
+ * but be respectful and credit the original author.
+ *
+ * Copyright @Radolyn, 2025
+ */
+
+using "ui/colors.palette";
+using "ui/chat/chat.style";
+using "ui/widgets/widgets.style";
+using "dialogs/dialogs.style";
+
+aroxGhostIcon: icon {{ "arox/ghost", menuIconColor }};
+aroxGhostModeGlobalIcon: icon {{ "arox/ghost_mode_global", historyPeerUserpicFg }};
+aroxEditsHistoryIcon: icon {{ "arox/edits_history", menuIconColor }};
+aroxLReadMenuIcon: icon {{ "arox/lread", menuIconColor }};
+aroxSReadMenuIcon: icon {{ "arox/sread", menuIconColor }};
+aroxStreamerModeMenuIcon: icon {{ "arox/streamer", menuIconColor }};
+aroxToBeginningMenuIcon: icon {{ "arox/to_beginning", menuIconColor }};
+aroxRepeatMenuIcon: icon {{ "arox/repeat", menuIconColor }};
+aroxContactsMutualIcon: icon {{ "arox/contacts_mutual", contactsStatusFg }};
+aroxContactsMutualIconOver: icon {{ "arox/contacts_mutual", contactsStatusFgOver }};
+
+messageFieldAttachIcon: icon {{ "arox/message_field/attach", menuIconColor }};
+messageFieldCommandsIcon: icon {{ "arox/message_field/commands", menuIconColor }};
+messageFieldEmojiIcon: icon {{ "arox/message_field/emoji", menuIconColor }};
+messageFieldVoiceIcon: icon {{ "arox/message_field/voice", menuIconColor }};
+messageFieldTTLIcon: icon {{ "arox/message_field/ttl", menuIconColor }};
+messageFieldCocoonAiIcon: icon{
+	{ size(24px, 24px), transparent },
+	{ "chat/ai_letters-20x20", menuIconColor, point(2px, 2px) },
+	{ "chat/ai_star1-20x20", menuIconColor, point(2px, 2px) },
+	{ "chat/ai_star2-20x20", menuIconColor, point(2px, 2px) },
+};
+
+inChannelBadgeIcon: icon {{ "arox/channel", msgInDateFg }};
+inChannelBadgeSelectedIcon: icon {{ "arox/channel", msgInDateFgSelected }};
+outChannelBadgeIcon: icon {{ "arox/channel", msgOutDateFg }};
+outChannelBadgeSelectedIcon: icon {{ "arox/channel", msgOutDateFgSelected }};
+
+infoExteraOfficialBadge: icon {{ "arox/extera_official", profileVerifiedCheckBg }};
+infoExteraSupporterBadge: icon {{ "arox/extera_badge", profileVerifiedCheckBg }};
+
+winEnterWithGuestIcon: icon {{ "arox/ghost_tray", windowFg }};
+
+editedIcon: IconEmoji{
+    icon: icon{{ "arox/edited", windowFg }};
+    padding: margins(0px, 0px, 0px, 0px);
+    useIconColor: false;
+}
+
+deletedIcon: IconEmoji{
+    icon: icon{{ "arox/trash_bin", windowFg }};
+    padding: margins(0px, 0px, 0px, 0px);
+    useIconColor: false;
+}
+
+burntIcon: IconEmoji{
+    icon: icon{{ "arox/burnt", windowFg }};
+    padding: margins(0px, 0px, 0px, 0px);
+    useIconColor: false;
+}
+
+dialogsExteraOfficialIcon: ThreeStateIcon {
+	icon: icon {{ "arox/dialogs_extera_official", dialogsVerifiedIconBg }};
+	over: icon {{ "arox/dialogs_extera_official", dialogsVerifiedIconBgOver }};
+	active: icon {{ "arox/dialogs_extera_official", dialogsVerifiedIconBgActive }};
+}
+dialogsExteraSupporterIcon: ThreeStateIcon {
+	icon: icon {{ "arox/dialogs_extera_supporter", dialogsVerifiedIconBg }};
+	over: icon {{ "arox/dialogs_extera_supporter", dialogsVerifiedIconBgOver }};
+	active: icon {{ "arox/dialogs_extera_supporter", dialogsVerifiedIconBgActive }};
+}
+
+aroxHistoryFileInPlugin: icon {{ "arox/history_file_plugin", historyFileInIconFg }};
+aroxHistoryFileInPluginSelected: icon {{ "arox/history_file_plugin", historyFileInIconFgSelected }};
+aroxHistoryFileOutPlugin: icon {{ "arox/history_file_plugin", historyFileOutIconFg }};
+aroxHistoryFileOutPluginSelected: icon {{ "arox/history_file_plugin", historyFileOutIconFgSelected }};
+
+menuIconClearAttention: icon {{ "menu/clear", menuIconAttentionColor }};

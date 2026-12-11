@@ -1,0 +1,36 @@
+<RCC>
+    <qresource prefix="/gui">
+        <file alias="art/arox/alt/app.svg">../../art/arox/alt/app.svg</file>
+        <file alias="art/arox/alt/app_icon.ico">../../art/arox/alt/app_icon.ico</file>
+        <file alias="art/arox/bard/app.svg">../../art/arox/bard/app.svg</file>
+        <file alias="art/arox/bard/app_icon.ico">../../art/arox/bard/app_icon.ico</file>
+        <file alias="art/arox/chibi/app.png">../../art/arox/chibi/app.png</file>
+        <file alias="art/arox/chibi/app_icon.ico">../../art/arox/chibi/app_icon.ico</file>
+        <file alias="art/arox/chibi2/app.png">../../art/arox/chibi2/app.png</file>
+        <file alias="art/arox/chibi2/app_icon.ico">../../art/arox/chibi2/app_icon.ico</file>
+        <file alias="art/arox/default/app.svg">../../art/arox/default/app.svg</file>
+        <file alias="art/arox/default/app_icon.ico">../../art/arox/default/app_icon.ico</file>
+        <file alias="art/arox/discord/app.svg">../../art/arox/discord/app.svg</file>
+        <file alias="art/arox/discord/app_icon.ico">../../art/arox/discord/app_icon.ico</file>
+        <file alias="art/arox/extera/app.svg">../../art/arox/extera/app.svg</file>
+        <file alias="art/arox/extera/app_icon.ico">../../art/arox/extera/app_icon.ico</file>
+        <file alias="art/arox/extera2/app.svg">../../art/arox/extera2/app.svg</file>
+        <file alias="art/arox/extera2/app_icon.ico">../../art/arox/extera2/app_icon.ico</file>
+        <file alias="art/arox/nothing/app.svg">../../art/arox/nothing/app.svg</file>
+        <file alias="art/arox/nothing/app_icon.ico">../../art/arox/nothing/app_icon.ico</file>
+        <file alias="art/arox/spotify/app.svg">../../art/arox/spotify/app.svg</file>
+        <file alias="art/arox/spotify/app_icon.ico">../../art/arox/spotify/app_icon.ico</file>
+        <file alias="art/arox/win95/app.png">../../art/arox/win95/app.png</file>
+        <file alias="art/arox/win95/app_icon.ico">../../art/arox/win95/app_icon.ico</file>
+        <file alias="art/arox/yaplus/app.svg">../../art/arox/yaplus/app.svg</file>
+        <file alias="art/arox/yaplus/app_icon.ico">../../art/arox/yaplus/app_icon.ico</file>
+        <file alias="icons/arox/nocover.svg">../../icons/arox/nocover.svg</file>
+        <file alias="icons/arox/donates/boosty.svg">../../icons/arox/donates/boosty.svg</file>
+        <file alias="icons/arox/donates/ton.svg">../../icons/arox/donates/ton.svg</file>
+        <file alias="icons/arox/donates/bitcoin.svg">../../icons/arox/donates/bitcoin.svg</file>
+        <file alias="icons/arox/donates/ethereum.svg">../../icons/arox/donates/ethereum.svg</file>
+        <file alias="icons/arox/donates/solana.svg">../../icons/arox/donates/solana.svg</file>
+        <file alias="icons/arox/donates/tron.svg">../../icons/arox/donates/tron.svg</file>
+        <file alias="icons/arox/donates/support_logo.svg">../../icons/arox/donates/support_logo.svg</file>
+    </qresource>
+</RCC>

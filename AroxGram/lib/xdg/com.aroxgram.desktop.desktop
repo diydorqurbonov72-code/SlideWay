@@ -1,0 +1,22 @@
+[Desktop Entry]
+Name=AroxGram Desktop
+Comment=AroxGram - Telegram client with extra features
+TryExec=AroxGram
+Exec=env DESKTOPINTEGRATION=1 AroxGram -- %U
+Icon=com.aroxgram.desktop
+Terminal=false
+StartupWMClass=AroxGram
+Type=Application
+Categories=Chat;Network;InstantMessaging;Qt;
+MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;
+Keywords=tg;chat;im;messaging;messenger;sms;telegram;tdesktop;
+Actions=quit;
+DBusActivatable=true
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true
+X-GNOME-SingleWindow=true
+
+[Desktop Action quit]
+Exec=AroxGram -quit
+Name=Quit AroxGram
+Icon=application-exit
